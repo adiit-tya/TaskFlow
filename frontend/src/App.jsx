@@ -3,12 +3,29 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import TaskForm from "./components/TaskForm";
 
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route
+        path="/tasks/new"
+        element={
+          <ProtectedRoute>
+            <TaskForm />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/tasks/:id/edit"
+        element={
+          <ProtectedRoute>
+            <TaskForm />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/"
         element={
