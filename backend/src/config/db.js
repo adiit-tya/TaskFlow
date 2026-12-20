@@ -10,7 +10,7 @@ const connectDB = async () => {
     await mongoose.connect(process.env.MONGO_URI);
     console.log(`MongoDB connected: ${mongoose.connection.host}`);
   } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
+    console.error("MongoDB connection failed. Check MONGO_URI and database network access.");
     process.exit(1);
   }
 };
