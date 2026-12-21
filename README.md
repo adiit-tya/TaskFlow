@@ -9,7 +9,10 @@ TaskFlow is a MERN task-management project. It includes a React frontend with re
 - Issue JWTs and protect the current-user endpoint.
 - Validate user and task data with Mongoose schemas.
 - Responsive React login and registration pages.
-- Task dashboard and create/edit UI components are present; task API routes are not yet available on this branch.
+- - Create, view, edit and delete tasks.
+- Set task priority (Low, Medium, High) and status (Pending, In Progress, Completed).
+- Search tasks and filter by priority and status.
+- Dashboard statistic cards: total, pending, in progress and completed tasks.
 
 ## Tech stack
 
@@ -104,12 +107,19 @@ All paths below are relative to `http://localhost:5000`. Protected endpoints req
 | POST | `/api/auth/register` | No | Create an account and return a JWT and public user details. |
 | POST | `/api/auth/login` | No | Authenticate an account and return a JWT and public user details. |
 | GET | `/api/auth/me` | Yes | Return the authenticated user's public details. |
+| POST | `/api/tasks` | Yes | Create a task for the logged-in user. |
+| GET | `/api/tasks` | Yes | List your tasks. Optional query params: `search`, `priority`, `status`. |
+| GET | `/api/tasks/stats` | Yes | Return total, pending, in-progress and completed counts. |
+| GET | `/api/tasks/:id` | Yes | Get one of your tasks. |
+| PUT | `/api/tasks/:id` | Yes | Update a task. |
+| DELETE | `/api/tasks/:id` | Yes | Delete a task. |
 
-Task CRUD and statistics endpoints are not implemented on this branch yet. The frontend task dashboard currently depends on those API routes.
+
 
 ## Known limitations
 
-- The task schema and frontend dashboard/forms exist, but task API routes are not present on this branch, so task data operations are unavailable until those routes are added.
+- Task lists are not paginated.
+- Users cannot reset a forgotten password.
 - No automated test suite is configured yet.
 - MongoDB Atlas or another reachable MongoDB instance must be configured before the backend can start.
 
