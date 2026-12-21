@@ -135,4 +135,39 @@ Add screenshots to the `screenshots/` directory and update these placeholders:
 
 ## Code0 Development Experience
 
-TO BE FILLED BY ME
+## Code0 Development Experience
+
+I used the Code0 VS Code extension for most of the implementation. It inspects the project, proposes a plan, and writes code once I approve the plan. I wrote the prompts, approved each plan, and tested every feature myself, because Code0 mostly ran only syntax checks and builds.
+
+### 1. Express server setup
+- **Task:** Set up the backend entry point.
+- **How Code0 helped:** It inspected the project, added the `start` and `dev` scripts, created `server.js` with a `/api/health` route and a JSON 404 handler, and set up `.env.example`.
+- **What I verified:** I ran `npm run dev`, checked the health endpoint and confirmed `.env` was ignored by Git. I also found and removed duplicate folders created at the wrong level.
+- **Outcome:** The server ran and the structure was cleaned up.
+
+### 2. MongoDB Atlas connection
+- **Task:** Connect the backend to Atlas and start the server only after a successful connection.
+- **How Code0 helped:** It wrote `config/db.js` with a missing-URI check and error handling, and gated `app.listen` on the connection.
+- **What I verified:** I created the Atlas cluster and user myself and confirmed the server logged a successful connection before listening.
+- **Outcome:** The backend connects to Atlas.
+
+### 3. Authentication
+- **Task:** Registration, login, password hashing, JWTs, protected routes and a global error handler.
+- **How Code0 helped:** It wrote the User model hooks, the auth controller and routes, `protect` middleware and the error middleware. When a checkout was missing the auth files, it found the earlier commit and restored them.
+- **What I verified:** I tested register and login against Atlas and [your tests: duplicate email / wrong password / empty body / `/me` with and without a token]. Code0 itself ran only syntax checks.
+- **Outcome:** Auth works, and malformed JSON now returns a clean JSON error instead of a stack trace.
+
+### 4. Task APIs
+- **Task:** Task CRUD with search, filters and statistics, scoped per user.
+- **How Code0 helped:** It wrote the controller and routes.
+- **What I verified:** I ran a PowerShell test script covering create, filtered list, stats, update, an invalid filter (400), an invalid id (400) and no token (401). [Add whether you tested another user getting 404.] When the commit went missing from `main`, I located it with `git log`, merged it and confirmed the routes were mounted.
+- **Outcome:** All the tested cases returned the expected results.
+
+### 5. React frontend
+- **Task:** The Vite app, auth pages, dashboard, task cards and form.
+- **How Code0 helped:** It generated the structure, auth context, protected routes, task service, dashboard with stat cards, search and filters, and the create and edit form.
+- **What I verified:** Its permissions did not allow installing packages, so I ran `npm install` and `npm run build` myself and tested [register, login, session on refresh, task create, edit, delete, search and filters] in the browser.
+- **Outcome:** The frontend works with the backend.
+
+### Reflection
+Code0 was most useful for scaffolding and consistent structure. Its limits were command permissions, branch handling and a daily tool-call limit, which meant I did the Git merges, installs and testing myself. I can explain every file in the project.
